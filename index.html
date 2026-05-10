@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="or" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <!-- Title and Meta Description -->
+    <title>Odia Bhasa : Learn Odia Alphabet, Barnabodha & School Books</title>
+    <meta name="description" content="Learn the Odia language for free. Master Swarabarna, Byanjanabarna, read Madhu Barnabodha, Odisha Board school books (Class 1-10), and practice on our Digital Slate.">
+    <meta name="keywords" content="Odia Bhasa, Learn Odia Online, Odia Alphabet App, Odia Barnabodha, BSE Odisha Books, Odia School Prayers, Sandeep Biswal G">
+    <meta name="author" content="Odia Bhasa">
+    
+
+    <link rel="canonical" href="https://odiabhasa.github.io/">
+
+    <!-- Open Graph for Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Odia Bhasa - The Ultimate Odia Learning App">
+    <meta property="og:description" content="Read Odisha school books, practice Odia writing, and learn alphabets completely ad-free.">
+    <meta property="og:url" content="https://odiabhasa.github.io/">
+    <meta property="og:image" content="https://imsbg.github.io/odiabhasa/images/banner.png">
+
+    <!-- Fonts: Google Sans for UI + Noto Sans Oriya & Baloo Bhaina 2 for Odia Texts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400;600;700&family=Noto+Sans+Oriya:wght@400;700&family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <style>
+        :root {
+            /* iOS Light Theme Variables */
+            --bg-color: #f2f2f7;
+            --surface-color: #ffffff;
+            --text-primary: #000000;
+            --text-secondary: #8e8e93; 
+            --accent-color: #007aff; 
+            --border-radius: 20px;
+            --nav-bg: rgba(255, 255, 255, 0.85);
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+            --divider: rgba(60, 60, 67, 0.1);
+            --sheet-overlay: rgba(0, 0, 0, 0.4);
+            --odia-font: 'Noto Sans Oriya', 'Baloo Bhaina 2', sans-serif;
+            --ui-font: 'Google Sans', sans-serif;
+        }
+
+        [data-theme="dark"] {
+            /* iOS Dark Theme Variables */
+            --bg-color: #000000;
+            --surface-color: #1c1c1e;
+            --text-primary: #ffffff;
+            --text-secondary: #ebebf599;
+            --nav-bg: rgba(28, 28, 30, 0.85);
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            --divider: rgba(84, 84, 88, 0.65);
+            --sheet-overlay: rgba(0, 0, 0, 0.7);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--ui-font);
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Elements containing Odia script */
+        h1, h2, h3, h4, .odia-text, li, p {
+            font-family: var(--odia-font);
+        }
+
+        /* Navigation Menu */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--nav-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--divider);
+            transition: background-color 0.3s;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--odia-font);
+        }
+        
+        .nav-logo img {
+            width: 32px;
+            border-radius: 8px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-btn {
+            background-color: transparent;
+            color: var(--accent-color);
+            font-weight: 600;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+            font-family: var(--ui-font);
+        }
+
+        .nav-btn:hover {
+            opacity: 0.8;
+            transform: scale(0.98);
+        }
+
+        .nav-btn.primary {
+            background-color: var(--accent-color);
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
+        }
+
+        .theme-toggle {
+            background: var(--surface-color);
+            border: 1px solid var(--divider);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-primary);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s;
+        }
+        .theme-toggle:active { transform: scale(0.9); }
+        .theme-toggle svg { width: 20px; height: 20px; fill: currentColor; }
+
+        /* Main Layout */
+        main {
+            max-width: 1150px;
+            margin: 30px auto;
+            padding: 0 20px;
+            padding-bottom: 80px;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 20px 0;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.2;
+            color: var(--text-primary);
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+            max-width: 700px;
+            margin: 0 auto 25px auto;
+        }
+
+        .hero-cta-wrapper {
+            margin-bottom: 30px;
+        }
+
+        .hero-img {
+            width: 100%;
+            max-width: 900px;
+            height: auto;
+            border-radius: var(--border-radius);
+            margin-top: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--divider);
+        }
+
+        /* Desktop Layout Wrapper */
+        .layout-wrapper {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+            position: relative;
+        }
+
+        /* Desktop Sidebar (Table of Contents) */
+        aside.sidebar {
+            display: none;
+            width: 280px;
+            position: sticky;
+            top: 90px;
+            flex-shrink: 0;
+        }
+
+        .toc-card {
+            background-color: var(--surface-color);
+            border-radius: var(--border-radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--divider);
+        }
+
+        .toc-title {
+            font-weight: 700;
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            letter-spacing: 0.5px;
+            font-family: var(--ui-font);
+        }
+
+        .toc-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .toc-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--divider);
+        }
+        
+        .toc-list li:last-child {
+            border-bottom: none;
+        }
+
+        .toc-list a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: 500;
+            transition: color 0.2s;
+            display: block;
+        }
+
+        .toc-list a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Main Content Box */
+        .content-main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .content-card {
+            background-color: var(--surface-color);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--divider);
+            margin-bottom: 30px;
+        }
+
+        /* Typography within content */
+        h2 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-top: 50px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--divider);
+            padding-bottom: 10px;
+            scroll-margin-top: 100px;
+            color: var(--text-primary);
+        }
+
+        h2:first-of-type { margin-top: 0; }
+
+        h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-top: 30px;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+            line-height: 1.7;
+        }
+
+        /* List Styling */
+        .content-card ul {
+            list-style: none;
+            background-color: var(--bg-color);
+            border-radius: 12px;
+            padding: 0;
+            margin-bottom: 24px;
+            overflow: hidden;
+            border: 1px solid var(--divider);
+        }
+
+        .content-card li {
+            padding: 14px 20px 14px 45px;
+            border-bottom: 1px solid var(--divider);
+            font-size: 1.1rem;
+            position: relative;
+        }
+
+        .content-card li:last-child { border-bottom: none; }
+
+        .content-card li::before {
+            content: "✓";
+            color: var(--accent-color);
+            font-weight: bold;
+            position: absolute;
+            left: 20px;
+            font-family: var(--ui-font);
+        }
+        
+        .content-card li strong { font-weight: 700; }
+
+        /* Quotes */
+        blockquote {
+            background-color: rgba(0, 122, 255, 0.08);
+            border-left: 4px solid var(--accent-color);
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin: 24px 0;
+            font-style: italic;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: var(--surface-color);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--divider);
+            box-shadow: var(--shadow);
+            margin-top: 40px;
+        }
+
+        footer h3 {
+            margin-top: 0;
+        }
+
+        .footer-contact {
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid var(--divider);
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: left;
+        }
+
+        .footer-contact p {
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .footer-contact a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        /* --- MOBILE SPECIFIC UI --- */
+        .mobile-fab {
+            display: none;
+            position: fixed;
+            bottom: 30px;
+            right: 20px;
+            background-color: var(--accent-color);
+            color: white;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(0, 122, 255, 0.4);
+            border: none;
+            cursor: pointer;
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(20px) scale(0.9);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .mobile-fab.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .mobile-fab svg { width: 24px; height: 24px; fill: white; }
+
+        /* Bottom Sheet (Mobile) */
+        .bottom-sheet-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: var(--sheet-overlay);
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+
+        .bottom-sheet-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .bottom-sheet {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--surface-color);
+            z-index: 2001;
+            border-radius: 24px 24px 0 0;
+            padding: 24px 24px 40px 24px;
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1);
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bottom-sheet.active {
+            transform: translateY(0);
+        }
+
+        .sheet-handle {
+            width: 40px;
+            height: 5px;
+            background-color: var(--divider);
+            border-radius: 10px;
+            margin: 0 auto 20px auto;
+        }
+
+        .sheet-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .sheet-header h3 { margin: 0; font-size: 1.2rem; font-family: var(--ui-font); }
+        .close-sheet {
+            background: var(--bg-color);
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-primary);
+        }
+        .close-sheet svg { width: 14px; height: 14px; fill: currentColor; }
+        
+        .sheet-content {
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        /* Responsive Breakpoints */
+        @media (min-width: 900px) {
+            aside.sidebar { display: block; }
+        }
+
+        @media (max-width: 899px) {
+            .mobile-fab { display: flex; }
+            .content-card { padding: 24px; }
+            .hero-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <img src="https://imsbg.github.io/odiabhasa/images/app.png" alt="Logo">
+                ଓଡ଼ିଆ ଭାଷା
+            </a>
+            <div class="nav-actions">
+                <a href="#" class="nav-btn">Home</a>
+                <a href="https://play.google.com/store/apps/details?id=in.sandeep.odiabhasa" target="_blank" class="nav-btn primary">Download</a>
+                <!-- Theme Toggle Button -->
+                <button class="theme-toggle" id="theme-btn" aria-label="Toggle Theme">
+                    <svg viewBox="0 0 24 24"><path d="M12 21c-4.96 0-9-4.04-9-9s4.04-9 9-9 9 4.04 9 9-4.04 9-9 9zm0-16.2c-3.97 0-7.2 3.23-7.2 7.2s3.23 7.2 7.2 7.2 7.2-3.23 7.2-7.2-3.23-7.2-7.2-7.2z"/><path d="M12 6.6v10.8c2.98 0 5.4-2.42 5.4-5.4s-2.42-5.4-5.4-5.4z"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <h1 class="hero-title">ଶିଖିବା ଓ ପଢିବାପାଇଁ ସର୍ବଶ୍ରେଷ୍ଠ ଓଡ଼ିଆ ଆପ୍</h1>
+            <p class="hero-subtitle">ସ୍ଵରବର୍ଣ୍ଣ ଠାରୁ ଆରମ୍ଭ କରି ଛବିଳ ମଧୁ ବର୍ଣ୍ଣବୋଧ ପର୍ଯ୍ୟନ୍ତ ସବୁକିଛି ଏବେ ଗୋଟିଏ ସ୍ଥାନରେ । ଆପଣଙ୍କ ପିଲାଙ୍କ ପାଇଁ ଶିକ୍ଷା ହେବ ଏବେ ଅତି ମଜାଦାର ।</p>
+            <div class="hero-cta-wrapper">
+                <a href="https://play.google.com/store/apps/details?id=in.sandeep.odiabhasa" target="_blank" class="nav-btn primary" style="padding: 14px 28px; font-size: 1.1rem; border-radius: 50px;">
+                    ଡାଉନଲୋଡ୍ କରନ୍ତୁ (Download App)
+                </a>
+            </div>
+            <img src="https://imsbg.github.io/odiabhasa/images/banner.png" alt="Odia Bhasa App Layouts" class="hero-img">
+        </div>
+
+        <div class="layout-wrapper">
+            <!-- Desktop Sidebar Table of Contents -->
+            <aside class="sidebar">
+                <div class="toc-card">
+                    <p class="toc-title">ସୂଚୀପତ୍ର (Table of Contents)</p>
+                    <ul class="toc-list" id="nav-toc">
+                        <li><a href="#features" class="toc-link">ଆମର ସ୍ୱତନ୍ତ୍ର ବିଶେଷତ୍ୱ</a></li>
+                        <li><a href="#digital-slate" class="toc-link">ଡିଜିଟାଲ୍ ସ୍ଲେଟ୍</a></li>
+                        <li><a href="#school-books" class="toc-link">ବିଦ୍ୟାଳୟ ବହି ତାଲିକା</a></li>
+                        <li><a href="#prayers" class="toc-link">ବିଦ୍ୟାଳୟ ପ୍ରାର୍ଥନା</a></li>
+                        <li><a href="#faq" class="toc-link">ପ୍ରଶ୍ନୋତ୍ତର (FAQ)</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <div class="content-main">
+                <div class="content-card">
+                    
+                    <!-- FEATURES -->
+                    <h2 id="features">ଆମର ସ୍ୱତନ୍ତ୍ର ବିଶେଷତ୍ୱ (App Features)</h2>
+                    <p>ଏହି ଆପ୍ ମାଧ୍ୟମରେ ଆପଣ ଏବଂ ଆପଣଙ୍କ ପିଲାମାନେ ସହଜରେ ମାତୃଭାଷା ଶିଖିପାରିବେ। ଆମର ମୁଖ୍ୟ ଫିଚର୍ ଗୁଡିକ ନିମ୍ନରେ ଦିଆଗଲା:</p>
+                    
+                    <h3>📚 ବର୍ଣ୍ଣମାଳା ଓ ମାତ୍ରା ଶିକ୍ଷା</h3>
+                    <ul>
+                        <li><strong>ସ୍ୱରବର୍ଣ୍ଣ ଓ ବ୍ୟଞ୍ଜନବର୍ଣ୍ଣ:</strong> ଅ ରୁ କ୍ଷ ପର୍ଯ୍ୟନ୍ତ ପ୍ରତ୍ୟେକ ଅକ୍ଷରକୁ ସ୍ପଷ୍ଟ ଶବ୍ଦ ଏବଂ ବାକ୍ୟ ସହ ଶିଖିବାର ବ୍ୟବସ୍ଥା । (ଉଦାହରଣ- "ଅରଟ ରେ ସୂତା ବୁଣା ଯାଏ")</li>
+                        <li><strong>ମାତ୍ରା ଓ ଫଳା:</strong> ମାତ୍ରା (ା, ି, ୀ...) ଏବଂ ଫଳା (୍ୟ, ୍ର, ୍ୱ...) ର ସଠିକ୍ ପ୍ରୟୋଗ ଓ ବ୍ୟବହାର ଜାଣନ୍ତୁ ।</li>
+                        <li><strong>ଯୁକ୍ତାକ୍ଷର:</strong> କଠିନ ଯୁକ୍ତାକ୍ଷର ଗୁଡ଼ିକୁ (ଯେପରି- ଙ୍କ, ଞ୍ଚ, ଷ୍ଟ) ଅତି ସହଜ ଉଦାହରଣ ସହ ବୁଝିବା ।</li>
+                        <li><strong>ଅକ୍ଷର ଉଚ୍ଚାରଣ:</strong> ସ୍ଵରବର୍ଣ୍ଣ ଓ ବ୍ୟଞ୍ଜନବର୍ଣ୍ଣ ରେ ପ୍ରତିଟି ଅକ୍ଷରର ସଠିକ୍ ଉଚ୍ଚାରଣ ଶୁଣିବାର ସୁବିଧା ଅଛି ।</li>
+                    </ul>
+
+                    <h3>🔢 ସଂଖ୍ୟା ପରିଚୟ ଓ କ୍ୟାଲେଣ୍ଡର</h3>
+                    <ul>
+                        <li>୧ ରୁ ୧୦୦ ପର୍ଯ୍ୟନ୍ତ ଓଡ଼ିଆ ଅଙ୍କ ଗଣିବା ଏବଂ ପଢ଼ିବା ଶିଖିବାର ବିଶେଷ ସୁବିଧା ।</li>
+                        <li>ସମ୍ପୂର୍ଣ୍ଣ ଓଡ଼ିଆ କ୍ୟାଲେଣ୍ଡର ରେ ଓଡ଼ିଆ ମାସ, ଋତୁ ଏବଂ ସମସ୍ତ ପର୍ବପର୍ବାଣୀ ଓ ଛୁଟି ଦିନ ଦେଖନ୍ତୁ (ଓଡ଼ିଆ ପାଞ୍ଜି) ।</li>
+                    </ul>
+
+                    <h3>✅ ଗୁରୁତ୍ଵପୂର୍ଣ୍ଣ ସୁବିଧା</h3>
+                    <ul>
+                        <li>ଏହା ସମ୍ପୂର୍ଣ୍ଣ ମାଗଣା ଏବଂ ବ୍ୟବହାର କରିବାକୁ ଅତି ସହଜ ।</li>
+                        <li>ଏଥିରେ କୌଣସି ବିଜ୍ଞାପନ ନାହିଁ (100% Ad-Free), ତେଣୁ ପିଲାମାନେ ନିରାପଦରେ ପଢିପାରିବେ ।</li>
+                        <li>ଛୋଟ ପିଲାଙ୍କ ଠାରୁ ଆରମ୍ଭ କରି ବୟସ୍କଙ୍କ ପର୍ଯ୍ୟନ୍ତ ସମସ୍ତଙ୍କ ପାଇଁ ଏହା ଉପଯୋଗୀ ।</li>
+                        <li>ନୂତନ ଗଳ୍ପ ଓ କବିତା ପଢିବା ପାଇଁ ଏକ ସୁନ୍ଦର ଓଡ଼ିଆ ବହି ଲାଇବ୍ରେରୀ ।</li>
+                    </ul>
+
+                    <!-- DIGITAL SLATE -->
+                    <h2 id="digital-slate">ଡିଜିଟାଲ୍ ସ୍ଲେଟ୍ (Digital Slate)</h2>
+                    <p>ଆମ ଆପ୍ ର ଡିଜିଟାଲ୍ ସ୍ଲେଟ୍ ବ୍ୟବହାର କରି ପିଲାମାନେ ଅକ୍ଷର ଲେଖିବା ଶିଖିପାରିବେ।</p>
+                    <ul>
+                        <li>Stylus ପେନ୍ ବା କେବଳ ନିଜ ଆଙ୍ଗୁଠି ବ୍ୟବହାର କରି ମୋବାଇଲ୍ ସ୍କ୍ରିନ୍ ଉପରେ ସିଧାସଳଖ ଅକ୍ଷର ଲେଖିବା ଅଭ୍ୟାସ କରନ୍ତୁ।</li>
+                        <li>ଭିନ୍ନ ଭିନ୍ନ ରଙ୍ଗ ବାଛି ଲେଖିବାର ମଜା ନିଅନ୍ତୁ ଯାହା ପିଲାଙ୍କୁ ଅଧିକ ଆକର୍ଷିତ କରିବ ।</li>
+                    </ul>
+
+                    <!-- SCHOOL BOOKS -->
+                    <h2 id="school-books">ବିଦ୍ୟାଳୟ ବହି (School Books: Class 1 to 10)</h2>
+                    <p>ଏହି ସମସ୍ତ ଓଡ଼ିଶା ବୋର୍ଡ (BSE) ବିଦ୍ୟାଳୟ ବହି ଆମ ଆପ୍ ମଧ୍ୟରେ ସମ୍ପୂର୍ଣ୍ଣ ମାଗଣାରେ ଉପଲବ୍ଧ ଅଛି, ଯାହା ମୋବାଇଲରେ ପଢିବା ପାଇଁ ସ୍ୱତନ୍ତ୍ର ଭାବେ ପ୍ରସ୍ତୁତ କରାଯାଇଛି।</p>
+
+                    <h3>ପ୍ରଥମ ଶ୍ରେଣୀ (Class 1)</h3>
+                    <ul>
+                        <li>ହସଖେଳ(ପ୍ରଥମ ଭାଗ)</li>
+                        <li>ହସଖେଳ(ଦ୍ଵିତୀୟ ଭାଗ)</li>
+                    </ul>
+
+                    <h3>ଦ୍ଵିତୀୟ ଶ୍ରେଣୀ (Class 2)</h3>
+                    <ul>
+                        <li>ଗଣିତ ଖେଳ</li>
+                        <li>ହସଖୁସି</li>
+                    </ul>
+
+                    <h3>ତୃତୀୟ ଶ୍ରେଣୀ (Class 3)</h3>
+                    <ul>
+                        <li>ଗଣିତ ମଜା</li>
+                        <li>ଆମ ଭାଷା ଆମ ସାହିତ୍ୟ</li>
+                        <li>ଜଣା ଅଜଣା</li>
+                        <li>MY ENGLISH BOOK</li>
+                    </ul>
+
+                    <h3>ଚତୁର୍ଥ ଶ୍ରେଣୀ (Class 4)</h3>
+                    <ul>
+                        <li>ଗଣିତ କୁହୁକ</li>
+                        <li>ସାହିତ୍ୟ କଳିକା</li>
+                        <li>ଆମେ ଓ ଆମ ପରିବେଶ</li>
+                        <li>MY ENGLISH BOOK</li>
+                    </ul>
+
+                    <h3>ପଞ୍ଚମ ଶ୍ରେଣୀ (Class 5)</h3>
+                    <ul>
+                        <li>ଗଣିତ ଧାରା</li>
+                        <li>ସାହିତ୍ୟ କୁସୁମ</li>
+                        <li>ପରିବେଶ ବିଜ୍ଞାନ</li>
+                        <li>MY ENGLISH BOOK</li>
+                    </ul>
+
+                    <h3>ଷଷ୍ଠ ଶ୍ରେଣୀ (Class 6)</h3>
+                    <ul>
+                        <li>ଆମ ସାହିତ୍ୟ</li>
+                        <li>ଗଣିତ</li>
+                        <li>ବିଜ୍ଞାନ</li>
+                        <li>ଭାଷା କଳିକା</li>
+                        <li>MY ENGLISH BOOK</li>
+                        <li>ଇତିହାସ ଓ ରାଜନୀତି ବିଜ୍ଞାନ</li>
+                        <li>ଭୂଗୋଳ</li>
+                        <li>କମ୍ପୁଟର ଶିକ୍ଷା (ଭାଗ - ୧) - ହିନ୍ଦୀ</li>
+                    </ul>
+
+                    <h3>ସପ୍ତମ ଶ୍ରେଣୀ (Class 7)</h3>
+                    <ul>
+                        <li>ସାହିତ୍ୟ ସୌରଭ</li>
+                        <li>ଗଣିତ</li>
+                        <li>ENGLISH READER</li>
+                        <li>ଇତିହାସ ଓ ରାଜନୀତି ବିଜ୍ଞାନ</li>
+                        <li>ଭୂଗୋଳ</li>
+                        <li>ବିଜ୍ଞାନ</li>
+                        <li>ଭାଷା କଳିକା ଭାଗ - ୨</li>
+                        <li>କମ୍ପ୍ୟୁଟର ଶିକ୍ଷା ଓ ପ୍ରୟୋଗ (ଦ୍ଵିତୀୟ ଭାଗ)</li>
+                    </ul>
+
+                    <h3>ଅଷ୍ଟମ ଶ୍ରେଣୀ (Class 8)</h3>
+                    <ul>
+                        <li>ଇତିହାସ ଓ ରାଜନୀତି ବିଜ୍ଞାନ</li>
+                        <li>ଭୂଗୋଳ</li>
+                        <li>Stories Past & Present</li>
+                        <li>A New Approach to English</li>
+                        <li>ବିଜ୍ଞାନ</li>
+                        <li>ସାହିତ୍ୟିକା</li>
+                        <li>ଆମ ଓଡ଼ିଆ ବ୍ୟାକରଣ</li>
+                        <li>ଭାଷା ସୌରଭମ</li>
+                        <li>ସରଳ ଗଣିତ (ବୀଜ ଗଣିତ)</li>
+                        <li>ସରଳ ଗଣିତ (ଜ୍ୟାମିତି)</li>
+                    </ul>
+
+                    <h3>ନବମ ଶ୍ରେଣୀ (Class 9)</h3>
+                    <ul>
+                        <li>ସାହିତ୍ୟ ଧାରା</li>
+                        <li>ମାଧ୍ୟମିକ ବ୍ୟାକରଣ</li>
+                        <li>Learn & Practice Grammer</li>
+                        <li>Skills of Communicative English</li>
+                        <li>Sanskruta Ballari</li>
+                        <li>ସଂସ୍କୃତ ବ୍ୟାକରଣ ପ୍ରଦୀପହ</li>
+                        <li>Hindi Manjari</li>
+                        <li>Hindi Byakaran aur Prayoga</li>
+                        <li>ମାଧ୍ୟମିକ ବୀଜଗଣିତ</li>
+                        <li>ମାଧ୍ୟମିକ ଜ୍ୟାମିତି</li>
+                        <li>ଭୌତିକ ବିଜ୍ଞାନ</li>
+                        <li>ଜୀବ ବିଜ୍ଞାନ</li>
+                        <li>ଇତିହାସ ଓ ରାଜନୀତି ବିଜ୍ଞାନ</li>
+                        <li>ଭୂଗୋଳ ଓ ଅର୍ଥନୀତି</li>
+                    </ul>
+
+                    <h3>ଦଶମ ଶ୍ରେଣୀ (Class 10)</h3>
+                    <ul>
+                        <li>ସାହିତ୍ୟ ସିନ୍ଧୁ</li>
+                        <li>ମାଧ୍ୟମିକ ବ୍ୟାକରଣ</li>
+                        <li>Skills of Communicative English</li>
+                        <li>Learn & Practice Grammer</li>
+                        <li>Sanskruta Sahitya Manjari</li>
+                        <li>ସଂସ୍କୃତ ବ୍ୟାକରଣ ପ୍ରକାଶହ</li>
+                        <li>Hindi Saurav</li>
+                        <li>Madhyamika Hindi Byakaran</li>
+                        <li>ମାଧ୍ୟମିକ ବୀଜଗଣିତ</li>
+                        <li>ମାଧ୍ୟମିକ ଜ୍ୟାମିତି</li>
+                        <li>ଭୌତିକ ବିଜ୍ଞାନ</li>
+                        <li>ଜୀବ ବିଜ୍ଞାନ</li>
+                        <li>ଇତିହାସ ଓ ରାଜନୀତି ବିଜ୍ଞାନ</li>
+                        <li>ଭୂଗୋଳ ଓ ଅର୍ଥନୀତି</li>
+                    </ul>
+
+                    <!-- PRAYERS -->
+                    <h2 id="prayers">ବିଦ୍ୟାଳୟ ପ୍ରାର୍ଥନା ଓ ସଙ୍ଗୀତ (School Prayers)</h2>
+                    <p>ସମସ୍ତ ଲୋକପ୍ରିୟ ବିଦ୍ୟାଳୟ ପ୍ରାର୍ଥନା ଆପଣ ଏଠାରେ ପାଇପାରିବେ:</p>
+                    <ul>
+                        <li>ଆହେ ଦୟାମୟ ବିଶ୍ୱ ବିହାରୀ</li>
+                        <li>ଭବ ସାଗର ତାରଣ କାରଣ ହେ</li>
+                        <li>ଶ୍ରୀ ଗୁରୁ ବନ୍ଦନା</li>
+                        <li>ହେ ଆନନ୍ଦମୟ କୋଟି</li>
+                        <li>କରୁଣା ସାଗର ପ୍ରଭୁ ହେ</li>
+                        <li>ତୁମେଟି ଜଗତ କରତା</li>
+                        <li>କି ସୁନ୍ଦର ଆହା କି ଆନନ୍ଦମୟ</li>
+                        <li>ଜାତୀୟ ସଙ୍ଗୀତ ଓ ରାଷ୍ଟ୍ର ଗାନ (National Anthem)</li>
+                        <li>ରାଜ୍ୟ ସଙ୍ଗୀତ - ବନ୍ଦେ ଉତ୍କଳ ଜନନୀ (State Anthem)</li>
+                    </ul>
+
+                    <!-- FAQ -->
+                    <h2 id="faq">ପ୍ରଶ୍ନୋତ୍ତର (Frequently Asked Questions)</h2>
+
+                    <h3>What is Odia Bhasa app?</h3>
+                    <p>Odia Bhasa is a fully Odia language learning app designed especially for children and beginners. The app helps users learn Odia alphabets, numbers, writing, stories, prayers, and cultural content in a simple and engaging way.</p>
+
+                    <h3>Is Odia Bhasa completely in Odia language?</h3>
+                    <p>Yes, the app is 100% in Odia language, making it ideal for kids, parents, and anyone who wants to learn Odia in its pure form.</p>
+
+                    <h3>Is the app free? Are there any ads?</h3>
+                    <p>Yes, the app is completely free and 100% ad-free. There are no advertisements, ensuring a safe and distraction-free learning experience for children.</p>
+
+                    <h3>What is the mission behind the Odia Bhasa app?</h3>
+                    <p>The main mission is to provide free, high-quality digital education and preserve the Odia language.</p>
+                    <blockquote>"Learning a language especially one's mother tongue should not depend on subscriptions or ads." - Sandeep Biswal G</blockquote>
+
+                    <h3>Which app is best for Odisha Board (BSE) school books?</h3>
+                    <p>Odia Bhasa app is the best free app to read all Odisha Board (BSE) school books from Class 1 to 10. It includes subjects like Odia Sahitya, Math, Science, History, and Geography directly inside the app, formatted perfectly for mobile reading.</p>
+
+                    <h3>Does the app require internet?</h3>
+                    <p>Most learning content works offline, so children can learn anytime, anywhere.</p>
+
+                </div>
+
+                <!-- Footer Section -->
+                <footer>
+                    <h3>ଓଡ଼ିଆ ଭାଷା ଆପ୍</h3>
+                    <p>ସ୍ଵରବର୍ଣ୍ଣ, ବ୍ୟଞ୍ଜନବର୍ଣ୍ଣ, ଯୁକ୍ତାକ୍ଷର, ସଂଖ୍ୟା, କ୍ୟାଲେଣ୍ଡର, ପର୍ବପର୍ବାଣୀ ଓ ଛୁଟିଦିନ ସବୁକିଛି ଗୋଟିଏ ଆପ୍‌ରେ ।</p>
+                    <p style="margin-top: 15px; font-weight: bold; font-size: 1.1rem; color: var(--text-primary);">ଓଡ଼ିଆ ଭାଷା : ଆମ ଭାଷା, ଆମ ପରିଚୟ । ଓଡ଼ିଆ ଭାଷା ଓ ସଂସ୍କୃତି ମୋ ଗର୍ବ ।</p>
+                    
+                    <div class="footer-contact">
+                        <h4>ଆମ ସହ ଯୋଗାଯୋଗ କରନ୍ତୁ (Contact Us) -</h4>
+                        <p><strong>ଆପ୍ ର ନିର୍ମାତା:</strong> Sandeep Biswal G</p>
+                        <p><strong>ଇମେଲ:</strong> <a href="mailto:message.sbg@gmail.com">message.sbg@gmail.com</a></p>
+                        <p><strong>ଠିକଣା:</strong> Mahuli, Kusumajodi</p>
+                        <p><strong>Postal:</strong> Anlabereni</p>
+                        <p><strong>Block:</strong> Kamakhya Nagar</p>
+                        <p><strong>Dist:</strong> Dhenkanal</p>
+                        <p><strong>Pin:</strong> 759026</p>
+                    </div>
+                    
+                    <p style="margin-top: 30px; font-size: 0.9rem; color: var(--text-secondary);">&copy; ୨୦୨୬ ଓଡ଼ିଆ ଭାଷା | ସମସ୍ତ ଅଧିକାର ସୁରକ୍ଷିତ | ସନ୍ଦୀପ୍ ବିଶ୍ବାଳ ଜି ଆପ୍ସ୍</p>
+                </footer>
+            </div>
+        </div>
+    </main>
+
+    <!-- Mobile Floating Action Button -->
+    <button class="mobile-fab" id="fab-btn" aria-label="Table of Contents">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>
+    </button>
+
+    <!-- Mobile Bottom Sheet -->
+    <div class="bottom-sheet-overlay" id="sheet-overlay"></div>
+    <div class="bottom-sheet" id="bottom-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+            <h3>ସୂଚୀପତ୍ର (Contents)</h3>
+            <button class="close-sheet" id="close-sheet-btn">
+                <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+            </button>
+        </div>
+        <div class="sheet-content">
+            <ul class="toc-list" id="mobile-toc">
+                <!-- Copied from Desktop TOC by JS -->
+            </ul>
+        </div>
+    </div>
+
+    <!-- UI Logic Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Copy TOC for Mobile Sheet ---
+            const desktopToc = document.getElementById('nav-toc').innerHTML;
+            document.getElementById('mobile-toc').innerHTML = desktopToc;
+
+            // --- Theme Toggle Logic ---
+            const themeBtn = document.getElementById('theme-btn');
+            const htmlElement = document.documentElement;
+            
+            // Check local storage or OS preference
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                htmlElement.setAttribute('data-theme', savedTheme);
+            } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                htmlElement.setAttribute('data-theme', 'dark');
+            }
+
+            themeBtn.addEventListener('click', () => {
+                const currentTheme = htmlElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                htmlElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+            });
+
+            // --- Mobile FAB Scroll Logic ---
+            const fabBtn = document.getElementById('fab-btn');
+            window.addEventListener('scroll', () => {
+                // Show FAB only on mobile screens when scrolled past 300px
+                if (window.innerWidth < 900 && window.scrollY > 300) {
+                    fabBtn.classList.add('visible');
+                } else {
+                    fabBtn.classList.remove('visible');
+                }
+            });
+
+            // --- Mobile Bottom Sheet Logic ---
+            const overlay = document.getElementById('sheet-overlay');
+            const bottomSheet = document.getElementById('bottom-sheet');
+            const closeBtn = document.getElementById('close-sheet-btn');
+
+            function openSheet() {
+                overlay.classList.add('active');
+                bottomSheet.classList.add('active');
+                document.body.style.overflow = 'hidden'; // Prevent body scroll
+            }
+
+            function closeSheet() {
+                overlay.classList.remove('active');
+                bottomSheet.classList.remove('active');
+                document.body.style.overflow = ''; // Restore body scroll
+            }
+
+            fabBtn.addEventListener('click', openSheet);
+            closeBtn.addEventListener('click', closeSheet);
+            overlay.addEventListener('click', closeSheet);
+
+            // Close sheet when a TOC link is clicked inside the mobile sheet
+            const mobileTocLinks = document.querySelectorAll('#mobile-toc .toc-link');
+            mobileTocLinks.forEach(link => {
+                link.addEventListener('click', closeSheet);
+            });
+
+        });
+    </script>
+</body>
+</html>
